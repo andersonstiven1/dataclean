@@ -1,0 +1,5 @@
+{
+  "name": "DataClean Pro AI",
+  "description": "Una herramienta inteligente para depurar, organizar y analizar bases de datos Excel, CSV y JSON (SQL Server). Genera reportes Word y modelos visuales automáticos.",
+  "requestFramePermissions": []
+}

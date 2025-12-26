@@ -1,0 +1,948 @@
+
+
+<div class="h-screen flex flex-col bg-slate-50 font-sans text-slate-900 overflow-hidden">
+  
+  <!-- Header Moderno -->
+  <header class="bg-gradient-to-r from-indigo-800 via-indigo-700 to-blue-700 text-white shadow-md z-50 flex-none">
+    <div class="w-full px-6 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-white/10 p-2 rounded-lg backdrop-blur-sm border border-white/20">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-white">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
+            </svg>
+        </div>
+        <div>
+            <h1 class="text-xl font-bold tracking-tight leading-none">DataClean <span class="text-indigo-200 font-light">Pro AI</span></h1>
+            <p class="text-[10px] text-indigo-200 uppercase tracking-widest font-semibold mt-0.5">Suite de Inteligencia de Datos</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center gap-4">
+        <!-- Hidden File Input for New File Action -->
+        <input type="file" #headerFileInput hidden (change)="handleHeaderFileUpload($event)" accept=".xlsx, .xls, .csv, .json" />
+
+        @if (fileName()) {
+          <div class="flex items-center bg-indigo-900/50 rounded-full pl-4 pr-1 py-1 border border-indigo-500/30 backdrop-blur-sm">
+            <span class="text-xs text-indigo-100 font-medium truncate max-w-[150px] mr-3" [title]="fileName()">
+                {{ fileName() }}
+            </span>
+            <button (click)="headerFileInput.click()" class="bg-white text-indigo-700 hover:bg-indigo-50 px-3 py-1.5 rounded-full text-xs font-bold transition-all shadow-sm flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+                </svg>
+                Nuevo
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="flex-grow flex flex-col relative overflow-hidden">
+    
+    <!-- Empty State / Upload -->
+    @if (!hasData() && !isProcessing()) {
+      <div class="absolute inset-0 flex items-center justify-center p-6 bg-slate-50">
+        <div class="w-full max-w-2xl text-center">
+            <div class="border-4 border-dashed border-slate-200 rounded-3xl bg-white p-12 hover:border-indigo-400 hover:bg-indigo-50/30 transition-all cursor-pointer group shadow-sm relative overflow-hidden" (click)="headerFileInput.click()">
+                <input type="file" (change)="onFileSelected($event)" accept=".xlsx, .xls, .csv, .json" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+                
+                <div class="bg-indigo-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                    </svg>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Sube tu Base de Datos</h2>
+                <p class="text-slate-500 text-lg mb-8">Arrastra y suelta tu archivo Excel, CSV o JSON aquí</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-lg mx-auto">
+                    <div class="bg-white border border-slate-100 p-3 rounded-lg shadow-sm text-sm text-slate-600 flex flex-col items-center gap-1">
+                        <span class="text-green-500 font-bold">●</span> Limpieza IA
+                    </div>
+                    <div class="bg-white border border-slate-100 p-3 rounded-lg shadow-sm text-sm text-slate-600 flex flex-col items-center gap-1">
+                        <span class="text-blue-500 font-bold">●</span> Diagramas ER
+                    </div>
+                    <div class="bg-white border border-slate-100 p-3 rounded-lg shadow-sm text-sm text-slate-600 flex flex-col items-center gap-1">
+                        <span class="text-yellow-500 font-bold">●</span> Power BI
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    }
+
+    <!-- Loading Screen -->
+    @if (isProcessing()) {
+      <div class="absolute inset-0 bg-white/90 backdrop-blur-sm z-50 flex flex-col items-center justify-center">
+        <div class="relative w-20 h-20 mb-6">
+          <div class="absolute inset-0 border-4 border-slate-100 rounded-full"></div>
+          <div class="absolute inset-0 border-4 border-indigo-600 rounded-full border-t-transparent animate-spin"></div>
+        </div>
+        <h2 class="text-xl font-bold text-slate-800">Procesando Datos</h2>
+        <p class="text-indigo-600 font-medium mt-2 max-w-md text-center animate-pulse whitespace-pre-wrap">{{ loadingStatus() }}</p>
+      </div>
+    }
+
+    <!-- WORKSPACE -->
+    @if (hasData() && !isProcessing()) {
+      <div class="flex flex-col h-full w-full max-w-full mx-auto bg-white shadow-xl rounded-t-xl overflow-hidden mt-2 md:mt-4 md:mx-4 md:max-w-[calc(100%-2rem)] border border-slate-200">
+        
+        <!-- TOP NAVIGATION BAR (Segmented Control) -->
+        <div class="bg-slate-50 border-b border-slate-200 px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-4">
+          
+          <!-- Tabs Capsule -->
+          <div class="bg-slate-200/60 p-1 rounded-xl flex items-center shadow-inner overflow-x-auto max-w-full">
+             <button (click)="setTab('data')" 
+                     [class.bg-white]="activeTab() === 'data'" 
+                     [class.text-indigo-700]="activeTab() === 'data'"
+                     [class.shadow-sm]="activeTab() === 'data'"
+                     [class.text-slate-500]="activeTab() !== 'data'"
+                     class="px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 whitespace-nowrap">
+               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+               Editor
+             </button>
+             <button (click)="setTab('consolidate')" 
+                     [class.bg-white]="activeTab() === 'consolidate'" 
+                     [class.text-indigo-700]="activeTab() === 'consolidate'"
+                     [class.shadow-sm]="activeTab() === 'consolidate'"
+                     [class.text-slate-500]="activeTab() !== 'consolidate'"
+                     class="px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 whitespace-nowrap">
+               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+               Explorador
+             </button>
+             <button (click)="setTab('report')" 
+                     [class.bg-white]="activeTab() === 'report'" 
+                     [class.text-indigo-700]="activeTab() === 'report'"
+                     [class.shadow-sm]="activeTab() === 'report'"
+                     [class.text-slate-500]="activeTab() !== 'report'"
+                     class="px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 whitespace-nowrap relative">
+               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+               Reporte IA
+               @if(isAnalyzing()) { <span class="absolute top-1 right-1 w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></span> }
+             </button>
+             <button (click)="setTab('model')" 
+                     [class.bg-white]="activeTab() === 'model'" 
+                     [class.text-indigo-700]="activeTab() === 'model'"
+                     [class.shadow-sm]="activeTab() === 'model'"
+                     [class.text-slate-500]="activeTab() !== 'model'"
+                     class="px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 whitespace-nowrap relative">
+               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" /></svg>
+               Diagrama
+               @if(isAnalyzing()) { <span class="absolute top-1 right-1 w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></span> }
+             </button>
+          </div>
+
+          <!-- Status Indicator -->
+          @if(isAnalyzing()) {
+              <div class="text-xs font-medium text-slate-500 flex items-center gap-2 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-sm animate-pulse">
+                  <span class="w-2 h-2 bg-yellow-400 rounded-full"></span>
+                  Analizando datos en segundo plano...
+              </div>
+          }
+        </div>
+
+        <!-- CONTENT CONTAINER -->
+        <div class="flex-1 overflow-hidden relative bg-white">
+          
+          <!-- ============================ TAB: DATA EDITOR ============================ -->
+          @if (activeTab() === 'data') {
+            <div class="flex flex-col h-full">
+              
+              <!-- Sheet Selector -->
+              <div class="border-b border-slate-200 bg-slate-50 px-4 pt-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                  @for (sheet of sheets(); track sheet.name; let i = $index) {
+                    <button (click)="setActiveSheet(i)"
+                            [class.border-indigo-600]="activeSheetIndex() === i"
+                            [class.text-indigo-700]="activeSheetIndex() === i"
+                            [class.bg-white]="activeSheetIndex() === i"
+                            [class.border-b-2]="activeSheetIndex() === i"
+                            [class.text-slate-500]="activeSheetIndex() !== i"
+                            [class.border-transparent]="activeSheetIndex() !== i"
+                            [class.hover:bg-slate-100]="activeSheetIndex() !== i"
+                            class="px-4 py-3 text-sm font-bold rounded-t-lg transition-all border-b-2 whitespace-nowrap">
+                      {{ sheet.name }}
+                    </button>
+                  }
+              </div>
+
+              <!-- ACTION TOOLBAR -->
+              <div class="px-4 py-3 border-b border-slate-200 bg-white flex flex-col xl:flex-row gap-4 items-center justify-between shadow-sm relative z-20">
+                 <div class="flex flex-wrap items-center gap-4">
+                     
+                     <!-- NEW: Editor Search -->
+                     <div class="relative">
+                         <input type="text" 
+                            [value]="editorSearchTerm()" 
+                            (input)="updateEditorSearch($event)" 
+                            placeholder="Filtrar en esta hoja..." 
+                            class="w-full sm:w-64 bg-slate-50 text-black pl-9 pr-8 py-2 border border-slate-200 rounded-lg text-sm shadow-inner focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none"
+                         />
+                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                         @if(editorSearchTerm()) {
+                             <button (click)="clearEditorSearch()" class="absolute right-2 top-2 text-slate-400 hover:text-slate-600 p-1">
+                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>
+                             </button>
+                         }
+                     </div>
+                     <div class="h-6 w-px bg-slate-200 hidden xl:block"></div>
+
+                     <!-- Group: Cleaning -->
+                     <div class="flex items-center gap-2 pr-4 border-r-0 xl:border-r border-slate-100">
+                         <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Limpieza</span>
+                         <button (click)="sanitizeHeaders()" class="btn-tool bg-slate-50 text-slate-700 border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200" title="Normalizar Encabezados (snake_case)">
+                            <span class="font-mono text-xs font-bold">a_b</span> Headers
+                         </button>
+                         <button (click)="removeRowsWithNulls()" class="btn-tool bg-slate-50 text-slate-700 border-slate-200 hover:bg-red-50 hover:text-red-600 hover:border-red-200" title="Eliminar filas vacías">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                         </button>
+                         <button (click)="fillEmptyCells()" class="btn-tool bg-slate-50 text-slate-700 border-slate-200 hover:bg-yellow-50 hover:text-yellow-600 hover:border-yellow-200" title="Rellena vacíos con 'Sin Dato'">
+                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" /></svg>
+                         </button>
+                     </div>
+
+                     <!-- Group: Analysis -->
+                     <div class="flex items-center gap-2 pr-4 border-r-0 xl:border-r border-slate-100">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Análisis</span>
+                        <button (click)="openAnalysisModal()" class="btn-tool bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                            Fórmulas & Estadísticas
+                        </button>
+                     </div>
+                 </div>
+
+                 <!-- Group: Export -->
+                 <div class="flex items-center gap-2">
+                     <button (click)="openPowerBIModal()" class="btn-primary bg-yellow-500 hover:bg-yellow-600 text-white border-yellow-600">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                        Power BI
+                     </button>
+                     <button (click)="downloadCleanedData()" class="btn-primary bg-green-600 hover:bg-green-700 text-white border-green-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                        Exportar Excel
+                     </button>
+                 </div>
+              </div>
+
+              <!-- MAIN TABLE CONTAINER -->
+              <div class="flex-1 overflow-auto bg-slate-50 relative scrollbar-thin scrollbar-thumb-slate-300">
+                @if (currentSheet()) {
+                  <table class="min-w-full text-left border-collapse">
+                    <thead class="sticky top-0 z-30 shadow-sm">
+                      <tr class="bg-slate-100/95 backdrop-blur-sm border-b border-slate-200 text-xs text-slate-500 uppercase font-bold tracking-wider">
+                        <th class="px-2 py-3 w-10 text-center">#</th>
+                        
+                        @for (header of currentSheet()?.headers; track $index) {
+                          <th class="px-3 py-2 border-r border-slate-200 min-w-[150px] group relative select-none">
+                            <div class="flex items-center justify-between">
+                              <span class="truncate pr-4" [title]="header">{{ header }}</span>
+                              <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                  @let type = detectDataType(header);
+                                  @if(type === 'text') { <span class="text-[10px] text-slate-400 font-mono">ABC</span> }
+                                  @if(type === 'number') { <span class="text-[10px] text-blue-400 font-mono">123</span> }
+                                  @if(type === 'date') { <span class="text-[10px] text-green-400 font-mono">DATE</span> }
+                                  
+                                  <button (click)="toggleHeaderMenu(header)" class="text-slate-400 hover:text-indigo-600 p-1 rounded hover:bg-slate-200">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" /></svg>
+                                  </button>
+                              </div>
+                            </div>
+                            
+                            <!-- Dropdown Menu -->
+                            @if (openHeaderMenu() === header) {
+                                <div class="absolute right-0 top-full mt-1 w-48 bg-white border border-slate-200 shadow-xl rounded-lg z-50 text-slate-700 overflow-hidden ring-1 ring-black ring-opacity-5">
+                                    <div class="py-1">
+                                        <button (click)="renameColumn(header)" class="w-full text-left px-4 py-2 hover:bg-slate-50 flex items-center gap-2 text-xs">
+                                            <span class="text-slate-400">✎</span> Renombrar
+                                        </button>
+                                        <button (click)="deleteColumn(header)" class="w-full text-left px-4 py-2 hover:bg-red-50 text-red-600 flex items-center gap-2 text-xs border-b border-slate-100">
+                                            <span>🗑</span> Eliminar Columna
+                                        </button>
+                                        
+                                        <div class="px-4 py-1 text-[10px] font-bold text-slate-400 uppercase bg-slate-50 mt-1">Transformar</div>
+                                        <button (click)="transformColumn(header, 'upper')" class="w-full text-left px-4 py-2 hover:bg-indigo-50 flex items-center gap-2 text-xs">ABC Mayúsculas</button>
+                                        <button (click)="transformColumn(header, 'lower')" class="w-full text-left px-4 py-2 hover:bg-indigo-50 flex items-center gap-2 text-xs">abc Minúsculas</button>
+                                        <button (click)="transformColumn(header, 'trim')" class="w-full text-left px-4 py-2 hover:bg-indigo-50 flex items-center gap-2 text-xs">Recortar Espacios</button>
+                                        <button (click)="removeAccents(header)" class="w-full text-left px-4 py-2 hover:bg-indigo-50 flex items-center gap-2 text-xs">Quitar Acentos</button>
+                                        
+                                        <div class="px-4 py-1 text-[10px] font-bold text-slate-400 uppercase bg-slate-50 mt-1">Tipo de Dato</div>
+                                        <button (click)="transformToNumber(header)" class="w-full text-left px-4 py-2 hover:bg-indigo-50 flex items-center gap-2 text-xs"># Convertir a Número</button>
+                                        <button (click)="transformToDate(header)" class="w-full text-left px-4 py-2 hover:bg-indigo-50 flex items-center gap-2 text-xs">📅 Convertir a Fecha</button>
+                                    </div>
+                                    <!-- Overlay to close -->
+                                    <div class="fixed inset-0 z-[-1]" (click)="toggleHeaderMenu(null)"></div>
+                                </div>
+                            }
+                          </th>
+                        }
+                        
+                        <th class="px-2 py-3 w-10 sticky right-0 bg-slate-100 shadow-l border-l border-slate-200"></th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      @let startIndex = currentPage() * pageSize();
+                      @for (row of paginatedSheetData(); track $index; let rIndex = $index) {
+                        <tr class="hover:bg-indigo-50/50 transition-colors group text-sm">
+                          <td class="px-2 py-2 text-center text-slate-400 text-xs select-none">{{ startIndex + rIndex + 1 }}</td>
+                          
+                          @for (header of currentSheet()?.headers; track $index) {
+                            <td class="px-3 py-1 border-r border-slate-50 relative min-w-[150px]"
+                                [class.bg-yellow-50]="editingCell()?.rowIndex === rIndex && editingCell()?.colKey === header">
+                                
+                                @if (editingCell()?.rowIndex === rIndex && editingCell()?.colKey === header) {
+                                  <input 
+                                    [id]="'cell-' + rIndex + '-' + header"
+                                    [value]="row[header]"
+                                    (blur)="updateCell(rIndex, header, $event)"
+                                    (keydown.enter)="updateCell(rIndex, header, $event)"
+                                    (keydown.escape)="cancelEdit()"
+                                    class="w-full h-full bg-white border-2 border-indigo-500 rounded px-1 text-black text-sm focus:outline-none shadow-lg absolute inset-0 z-10"
+                                  />
+                                } @else {
+                                  <div (click)="editCell(rIndex, header)" 
+                                       class="w-full h-full min-h-[24px] cursor-text truncate px-1 rounded hover:bg-white/80"
+                                       [title]="row[header]">
+                                    @if(row[header] === null || row[header] === '') {
+                                        <span class="text-slate-300 italic text-xs">Vacío</span>
+                                    } @else {
+                                        {{ row[header] }}
+                                    }
+                                  </div>
+                                }
+                            </td>
+                          }
+                          
+                          <td class="px-2 py-2 text-center sticky right-0 bg-white group-hover:bg-indigo-50/50 border-l border-slate-100">
+                            <button (click)="deleteRow(row)" 
+                                    class="text-slate-300 hover:text-red-500 transition-colors" title="Eliminar Fila">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                              </svg>
+                            </button>
+                          </td>
+                        </tr>
+                      }
+                      @if (paginatedSheetData().length === 0) {
+                        <tr>
+                            <td [colSpan]="currentSheet()!.headers.length + 2" class="text-center py-10 text-slate-400">
+                                <p class="font-bold">No hay resultados</p>
+                                <p class="text-sm">Intenta con otro término de búsqueda o limpia el filtro.</p>
+                            </td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                }
+              </div>
+
+              <!-- Pagination Footer -->
+              <div class="px-4 py-2 border-t border-slate-200 bg-white flex justify-between items-center text-xs text-slate-500">
+                <div>
+                   @if(currentSheet()) {
+                       Mostrando <span class="font-bold text-slate-700">{{ filteredSheetData().length }}</span> de 
+                       <span class="font-bold text-slate-700">{{ currentSheet()!.data.length }}</span> filas
+                   }
+                </div>
+                <div class="flex items-center gap-2">
+                  <button (click)="prevPage()" [disabled]="currentPage() === 0" class="p-1 rounded hover:bg-slate-100 disabled:opacity-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                  </button>
+                  <span class="font-mono">Página {{ currentPage() + 1 }} de {{ totalPages() || 1 }}</span>
+                  <button (click)="nextPage()" [disabled]="currentPage() >= totalPages() - 1" class="p-1 rounded hover:bg-slate-100 disabled:opacity-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          }
+
+          <!-- ============================ TAB: CONSOLIDATE (EXPLORER) ============================ -->
+          @if (activeTab() === 'consolidate') {
+              <div class="flex h-full">
+                  <!-- Sidebar Filters -->
+                  <div class="w-72 bg-slate-50 border-r border-slate-200 flex flex-col shadow-inner z-10">
+                      <div class="p-4 border-b border-slate-200">
+                          <div class="flex items-center gap-2 mb-2">
+                               <label class="block text-xs font-bold text-indigo-900 uppercase flex-1">Columna de Agrupación</label>
+                               @if(selectedConsolidationColumn()) {
+                                   <button (click)="clearConsolidationColumn()" class="text-xs text-red-500 hover:text-red-700 font-bold underline">Quitar Selección</button>
+                               }
+                          </div>
+                          <select (change)="selectConsolidationColumn($event)" [value]="selectedConsolidationColumn()" class="w-full bg-white text-black border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                              <option value="">-- Seleccionar --</option>
+                              @for (header of availableHeaders(); track header) {
+                                  <option [value]="header">{{ header }}</option>
+                              }
+                          </select>
+                      </div>
+
+                      @if(selectedConsolidationColumn()) {
+                          <div class="p-2 border-b border-slate-200 flex gap-2">
+                             <div class="relative flex-1">
+                                 <input type="text" 
+                                    [value]="serviceSearchTerm()" 
+                                    (input)="updateSearchTerm($event)" 
+                                    placeholder="Filtrar lista..." 
+                                    class="w-full bg-white text-black pl-7 pr-6 py-1.5 text-xs border border-slate-300 rounded-md focus:border-indigo-500 outline-none"
+                                 />
+                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-slate-400 absolute left-2 top-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                                 @if(serviceSearchTerm()) {
+                                    <button (click)="clearServiceSearch()" class="absolute right-2 top-2 text-slate-400 hover:text-slate-600">×</button>
+                                 }
+                             </div>
+                             <div class="flex border border-slate-300 rounded-md overflow-hidden bg-white">
+                                 <button (click)="setGroupSort('alpha')" [class.bg-indigo-50]="groupSortOrder() === 'alpha'" class="px-2 py-1 border-r border-slate-300 hover:bg-slate-50" title="Ordenar A-Z">
+                                    <span class="text-[10px] font-bold text-slate-700">AZ</span>
+                                 </button>
+                                 <button (click)="setGroupSort('count')" [class.bg-indigo-50]="groupSortOrder() === 'count'" class="px-2 py-1 hover:bg-slate-50" title="Ordenar por Cantidad">
+                                    <span class="text-[10px] font-bold text-slate-700">#</span>
+                                 </button>
+                             </div>
+                          </div>
+                          
+                          <div class="flex-1 overflow-y-auto p-2 space-y-1">
+                              @if(filteredGroups().length === 0) {
+                                  <div class="text-center p-4 text-xs text-slate-400 italic">No hay resultados</div>
+                              }
+                              
+                              <div class="text-[10px] text-slate-500 px-2 py-1 font-bold">
+                                  Viendo {{ filteredGroups().length }} de {{ consolidatedGroups().length }}
+                              </div>
+
+                              @for (group of filteredGroups(); track group.name) {
+                                  <button (click)="viewServiceData(group)" 
+                                          [class.bg-indigo-600]="selectedGroupKey() === group.originalName"
+                                          [class.text-white]="selectedGroupKey() === group.originalName"
+                                          [class.hover:bg-indigo-50]="selectedGroupKey() !== group.originalName"
+                                          class="w-full text-left px-3 py-2 rounded-md text-xs flex justify-between items-center group transition-colors shadow-sm border border-transparent">
+                                      <span class="truncate font-medium text-slate-700" [class.text-white]="selectedGroupKey() === group.originalName">{{ group.name }}</span>
+                                      <span [class.bg-indigo-500]="selectedGroupKey() === group.originalName"
+                                            [class.text-white]="selectedGroupKey() === group.originalName"
+                                            [class.bg-slate-200]="selectedGroupKey() !== group.originalName"
+                                            [class.text-slate-700]="selectedGroupKey() !== group.originalName"
+                                            class="px-1.5 py-0.5 rounded text-[10px] font-bold min-w-[24px] text-center">
+                                          {{ group.count }}
+                                      </span>
+                                  </button>
+                              }
+                          </div>
+                      } @else {
+                          <div class="flex-1 flex flex-col items-center justify-center p-6 text-center text-slate-400">
+                              <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mb-2 opacity-20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+                              <p class="text-xs">Selecciona una columna para agrupar y explorar (ej. Servicio, Área)</p>
+                          </div>
+                      }
+                  </div>
+
+                  <!-- Main View -->
+                  <div class="flex-1 flex flex-col bg-slate-50 overflow-hidden">
+                      
+                      <!-- Advanced Filter Bar -->
+                      <div class="bg-white border-b border-slate-200 px-4 py-3 flex flex-col gap-3">
+                          
+                          <!-- Global Search -->
+                          <div class="flex items-center gap-3">
+                              <div class="relative flex-1 max-w-md">
+                                  <input type="text" 
+                                     [value]="globalSearchTerm()" 
+                                     (input)="updateGlobalSearch($event)" 
+                                     placeholder="Búsqueda Universal (Texto, Números, Fechas)..." 
+                                     class="w-full bg-white text-black pl-9 pr-8 py-2 border border-slate-300 rounded-lg text-sm shadow-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none"
+                                  />
+                                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                                  @if(globalSearchTerm()) {
+                                      <button (click)="clearGlobalSearch()" class="absolute right-2 top-2 text-slate-400 hover:text-slate-600 p-1">
+                                          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" /></svg>
+                                      </button>
+                                  }
+                              </div>
+                              
+                              <div class="h-6 w-px bg-slate-200 mx-2"></div>
+                              
+                              <button (click)="downloadConsolidatedExcel()" class="btn-tool text-slate-700 hover:bg-slate-100 text-xs font-semibold">
+                                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                                  Descargar Todo
+                              </button>
+                              
+                              @if(currentConsolidatedRows().length > 0) {
+                                  <button (click)="downloadCurrentService()" class="btn-tool text-slate-700 hover:bg-slate-100 text-xs font-semibold">
+                                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+                                      Descargar Vista Actual
+                                  </button>
+                              }
+                          </div>
+
+                          <!-- Advanced Filters Builder -->
+                          <div class="flex flex-wrap items-end gap-2 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                               <div class="flex flex-col gap-1">
+                                   <span class="text-[10px] font-bold text-slate-700 uppercase">Columna</span>
+                                   <select [(ngModel)]="newFilterColumn" class="text-xs bg-white text-black border border-slate-300 rounded px-2 py-1.5 min-w-[120px] focus:ring-1 focus:ring-indigo-500">
+                                       <option value="">Seleccionar...</option>
+                                       @for (header of availableHeaders(); track header) {
+                                           <option [value]="header">{{ header }}</option>
+                                       }
+                                   </select>
+                               </div>
+                               <div class="flex flex-col gap-1">
+                                   <span class="text-[10px] font-bold text-slate-700 uppercase">Condición</span>
+                                   <select [(ngModel)]="newFilterOperator" class="text-xs bg-white text-black border border-slate-300 rounded px-2 py-1.5 focus:ring-1 focus:ring-indigo-500">
+                                       <option value="contains">Contiene</option>
+                                       <option value="equals">Es Igual a</option>
+                                       <option value="starts">Empieza con</option>
+                                       <option value="ends">Termina con</option>
+                                       <option value="neq">No es igual</option>
+                                       <option value="gt">Mayor que (>)</option>
+                                       <option value="lt">Menor que (<)</option>
+                                       <option value="range_num">Rango Numérico</option>
+                                       <option value="range_date">Rango Fecha</option>
+                                   </select>
+                               </div>
+
+                               @if(newFilterOperator() === 'range_num' || newFilterOperator() === 'range_date') {
+                                   <div class="flex flex-col gap-1">
+                                       <span class="text-[10px] font-bold text-slate-700 uppercase">Min / Inicio</span>
+                                       <input [(ngModel)]="newFilterValue" [type]="newFilterOperator() === 'range_date' ? 'date' : 'number'" class="text-xs bg-white text-black border border-slate-300 rounded px-2 py-1.5 w-24 focus:ring-1 focus:ring-indigo-500" />
+                                   </div>
+                                   <div class="flex flex-col gap-1">
+                                       <span class="text-[10px] font-bold text-slate-700 uppercase">Max / Fin</span>
+                                       <input [(ngModel)]="newFilterValue2" [type]="newFilterOperator() === 'range_date' ? 'date' : 'number'" class="text-xs bg-white text-black border border-slate-300 rounded px-2 py-1.5 w-24 focus:ring-1 focus:ring-indigo-500" />
+                                   </div>
+                               } @else {
+                                   <div class="flex flex-col gap-1 relative group">
+                                       <span class="text-[10px] font-bold text-slate-700 uppercase">Valor</span>
+                                       <input [(ngModel)]="newFilterValue" type="text" placeholder="Valor..." class="text-xs bg-white text-black border border-slate-300 rounded px-2 py-1.5 w-40 focus:ring-1 focus:ring-indigo-500 focus:bg-indigo-50 transition-colors" />
+                                       
+                                       <!-- Auto-Suggest Dropdown (Hover) -->
+                                       @if(newFilterColumn() && filterSuggestions().length > 0) {
+                                           <div class="absolute top-full left-0 w-full max-h-40 overflow-y-auto bg-white border border-slate-300 shadow-lg rounded mt-1 hidden group-focus-within:block z-50">
+                                               @for(s of filterSuggestions(); track s) {
+                                                   <div (mousedown)="newFilterValue.set(s)" class="px-2 py-1 text-xs hover:bg-indigo-50 cursor-pointer truncate text-black">{{s}}</div>
+                                               }
+                                           </div>
+                                       }
+                                   </div>
+                               }
+
+                               <button (click)="addAdvancedFilter()" class="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded hover:bg-indigo-700 shadow-sm mb-[1px]">
+                                   + Agregar
+                               </button>
+                               
+                               @if(advancedFilters().length > 0) {
+                                   <button (click)="clearAllFilters()" class="px-3 py-1.5 text-red-500 text-xs font-bold hover:bg-red-50 rounded mb-[1px]">Limpiar Todo</button>
+                               }
+                          </div>
+
+                          <!-- Active Filters Chips -->
+                          @if(advancedFilters().length > 0) {
+                              <div class="flex flex-wrap gap-2">
+                                  @for(filter of advancedFilters(); track filter.id) {
+                                      <div class="flex items-center gap-1 bg-indigo-50 border border-indigo-200 text-indigo-700 px-2 py-1 rounded text-xs shadow-sm">
+                                          <span class="font-bold">{{ filter.column }}</span>
+                                          <span class="text-indigo-400 mx-0.5">
+                                              @switch(filter.operator) {
+                                                  @case('contains') { ~ }
+                                                  @case('equals') { = }
+                                                  @case('gt') { > }
+                                                  @case('lt') { < }
+                                                  @case('range_num') { <-> }
+                                                  @case('range_date') { 📅 }
+                                                  @default { {{ filter.operator }} }
+                                              }
+                                          </span>
+                                          <span class="font-mono font-semibold">{{ filter.value.replace('|', ' a ') }}</span>
+                                          <button (click)="removeAdvancedFilter(filter.id)" class="ml-1 text-indigo-400 hover:text-indigo-900 font-bold px-1 rounded hover:bg-indigo-100">×</button>
+                                      </div>
+                                  }
+                              </div>
+                          }
+
+                      </div>
+
+                      <!-- Results Table -->
+                      <div class="flex-1 overflow-auto bg-slate-50 relative border-t border-slate-200">
+                          <table class="min-w-full text-left border-collapse">
+                              <thead class="sticky top-0 bg-slate-100 z-10 shadow-sm text-xs font-bold text-slate-500 uppercase">
+                                  <tr>
+                                      <th class="px-3 py-2 border-r border-slate-200 w-12 text-center">#</th>
+                                      @for (header of consolidatedHeaders(); track header) {
+                                          <th class="px-3 py-2 border-r border-slate-200 min-w-[120px] whitespace-nowrap overflow-hidden text-ellipsis">{{ header }}</th>
+                                      }
+                                  </tr>
+                              </thead>
+                              <tbody class="divide-y divide-slate-100 text-sm bg-white">
+                                  @let startIndex = consolidationPage() * consolidationPageSize();
+                                  @for (row of paginatedConsolidatedData(); track $index; let rIndex = $index) {
+                                      <tr class="hover:bg-indigo-50/50">
+                                          <td class="px-3 py-1 text-center text-slate-400 text-xs">{{ startIndex + rIndex + 1 }}</td>
+                                          @for (header of consolidatedHeaders(); track header) {
+                                              <td class="px-3 py-1 border-r border-slate-50 whitespace-nowrap overflow-hidden text-ellipsis max-w-[200px]" [title]="row[header]">
+                                                  <span [innerHTML]="highlightMatch(row[header])"></span>
+                                              </td>
+                                          }
+                                      </tr>
+                                  }
+                                  @if(paginatedConsolidatedData().length === 0) {
+                                      <tr>
+                                          <td [colSpan]="consolidatedHeaders().length + 1" class="text-center py-10 text-slate-400">
+                                              <p>No se encontraron registros que coincidan con los filtros.</p>
+                                          </td>
+                                      </tr>
+                                  }
+                              </tbody>
+                          </table>
+                      </div>
+
+                      <!-- Pagination Footer -->
+                      <div class="px-4 py-2 border-t border-slate-200 bg-white flex justify-between items-center text-xs text-slate-500">
+                          <span>Total: <b>{{ currentConsolidatedRows().length }}</b> resultados</span>
+                          <div class="flex gap-2">
+                              <button (click)="prevConsolidationPage()" [disabled]="consolidationPage() === 0" class="p-1 rounded hover:bg-slate-100 disabled:opacity-50">
+                                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>
+                              </button>
+                              <span class="font-mono">{{ consolidationPage() + 1 }} / {{ totalConsolidatedPages() || 1 }}</span>
+                              <button (click)="nextConsolidationPage()" [disabled]="consolidationPage() >= totalConsolidatedPages() - 1" class="p-1 rounded hover:bg-slate-100 disabled:opacity-50">
+                                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" /></svg>
+                              </button>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          }
+
+          <!-- ============================ TAB: REPORT ============================ -->
+          @if (activeTab() === 'report') {
+            <div class="p-8 h-full overflow-y-auto bg-white flex flex-col items-center">
+              @if (analysisHtml()) {
+                <div class="prose prose-slate prose-headings:text-indigo-800 prose-a:text-indigo-600 max-w-4xl w-full bg-white p-10 shadow-2xl rounded-xl border border-slate-100 print:shadow-none print:border-0">
+                  <div [innerHTML]="safeAnalysisHtml()"></div>
+                </div>
+                <button (click)="downloadReport()" class="mt-8 mb-12 btn-primary bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg px-8 py-4 text-lg rounded-full flex items-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+                    Descargar Informe Word (.doc)
+                </button>
+              } @else {
+                 <div class="flex flex-col items-center justify-center h-full text-slate-400">
+                     <div class="w-16 h-16 border-4 border-slate-200 border-t-indigo-500 rounded-full animate-spin mb-4"></div>
+                     <p>La Inteligencia Artificial está analizando tus datos...</p>
+                 </div>
+              }
+            </div>
+          }
+
+          <!-- ============================ TAB: MODEL ============================ -->
+          @if (activeTab() === 'model') {
+            <div class="h-full flex flex-col relative bg-slate-50">
+              <div class="absolute top-4 right-4 z-20 flex gap-2 bg-white/80 backdrop-blur p-2 rounded-lg shadow-sm border border-slate-200">
+                <button (click)="zoomOut()" class="p-2 hover:bg-slate-100 rounded text-slate-600" title="Zoom Out">-</button>
+                <button (click)="resetZoom()" class="p-2 hover:bg-slate-100 rounded text-slate-600 text-xs font-bold">{{ (zoomLevel() * 100).toFixed(0) }}%</button>
+                <button (click)="zoomIn()" class="p-2 hover:bg-slate-100 rounded text-slate-600" title="Zoom In">+</button>
+                <div class="w-px bg-slate-200 mx-1"></div>
+                <button (click)="regenerateModel()" class="p-2 hover:bg-slate-100 rounded text-indigo-600 font-bold text-xs flex items-center gap-1">
+                    ↻ Regenerar
+                </button>
+                <button (click)="downloadModelImage()" class="p-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded text-xs font-bold shadow-sm flex items-center gap-1">
+                    ↓ PNG
+                </button>
+              </div>
+
+              <!-- LEGEND OVERLAY (NEW) -->
+              <div class="absolute bottom-4 left-4 bg-white/90 backdrop-blur p-4 rounded-lg shadow border border-slate-200 text-xs z-20">
+                  <h4 class="font-bold text-slate-700 mb-2">Leyenda del Diagrama</h4>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="font-mono font-bold text-yellow-600 bg-yellow-50 px-1 rounded">PK</span>
+                    <span class="text-slate-600">= Llave Primaria (Identificador Único)</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono font-bold text-slate-400 bg-slate-100 px-1 rounded">FK</span>
+                    <span class="text-slate-600">= Llave Foránea (Conexión con otra tabla)</span>
+                  </div>
+              </div>
+
+              <div class="flex-1 overflow-auto flex items-center justify-center p-8 cursor-grab active:cursor-grabbing">
+                 @if (mermaidSvg()) {
+                    <div class="mermaid-container-inner transform transition-transform origin-center bg-white p-8 rounded-xl shadow-lg border border-slate-100" [style.transform]="'scale(' + zoomLevel() + ')'">
+                      <div [innerHTML]="mermaidSvg()"></div>
+                    </div>
+                 } @else if (mermaidError()) {
+                     <div class="text-red-500 bg-red-50 p-6 rounded-lg border border-red-200 text-center max-w-md">
+                         <p class="font-bold mb-2">Error de Generación</p>
+                         <p class="text-sm">{{ mermaidError() }}</p>
+                         <button (click)="regenerateModel()" class="mt-4 px-4 py-2 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 text-sm font-bold">Intentar de nuevo</button>
+                     </div>
+                 } @else {
+                     <div class="flex flex-col items-center justify-center text-slate-400">
+                         <div class="w-12 h-12 border-4 border-slate-200 border-t-indigo-500 rounded-full animate-spin mb-4"></div>
+                         <p>Generando diagrama...</p>
+                     </div>
+                 }
+              </div>
+            </div>
+          }
+
+        </div>
+      </div>
+    }
+
+  </main>
+  
+  <!-- MODAL: BATCH EDIT / CONFIRMATION -->
+  @if(showBatchModal()) {
+      <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+          <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-100 transform transition-all scale-100">
+              <div class="p-6">
+                  <div class="flex items-center gap-3 mb-4 text-indigo-700">
+                      <div class="bg-indigo-100 p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                      </div>
+                      <h3 class="text-xl font-bold">Confirmar Acción Masiva</h3>
+                  </div>
+                  
+                  <div class="mb-6">
+                      @if(pendingAction()?.type === 'edit_cell') {
+                          <p class="text-slate-600 mb-4">Estás a punto de modificar un valor. ¿Dónde deseas aplicar este cambio?</p>
+                          <div class="flex items-center justify-between bg-slate-50 p-4 rounded-xl border border-slate-200 gap-4 mb-2">
+                              <div class="flex-1 text-center">
+                                  <div class="text-[10px] uppercase text-slate-400 font-bold mb-1">Valor Anterior</div>
+                                  <div class="bg-white px-3 py-2 rounded border border-slate-200 text-slate-500 text-sm font-mono truncate">{{ pendingAction()?.oldValue || '(vacío)' }}</div>
+                              </div>
+                              <div class="text-slate-300">➜</div>
+                              <div class="flex-1 text-center">
+                                  <div class="text-[10px] uppercase text-indigo-400 font-bold mb-1">Nuevo Valor</div>
+                                  <div class="bg-white px-3 py-2 rounded border-2 border-indigo-500 text-indigo-700 text-sm font-bold font-mono truncate shadow-sm">{{ pendingAction()?.newValue }}</div>
+                              </div>
+                          </div>
+                      }
+                      
+                      @if(pendingAction()?.type === 'rename_column') {
+                          <p class="text-slate-600 mb-4">Renombrar columna <b>{{ pendingAction()?.colKey }}</b> a:</p>
+                          <div class="bg-slate-100 p-4 rounded-xl border border-slate-200 mb-2">
+                              <label class="text-xs font-bold text-slate-500 uppercase block mb-2">Nuevo Nombre</label>
+                              <input [ngModel]="renameInput()" (ngModelChange)="renameInput.set($event)" 
+                                     class="w-full text-lg font-bold text-black bg-white border border-slate-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-500 outline-none" 
+                                     placeholder="Escribe el nuevo nombre..." autofocus />
+                          </div>
+                      }
+                      
+                      @if(pendingAction()?.type === 'delete_row') {
+                          <div class="bg-red-50 p-4 rounded-xl border border-red-100 text-red-800 text-sm">
+                              <p class="font-bold mb-1">⚠️ Confirmar Eliminación</p>
+                              <p class="mb-2">Esta acción eliminará <b>TODAS las filas con el siguiente contenido</b> en las hojas que selecciones:</p>
+                              <div class="bg-white p-2 border border-red-200 rounded text-xs font-mono text-slate-600 truncate" [title]="getRowPreview(pendingAction()?.rowData)">
+                                  {{ getRowPreview(pendingAction()?.rowData) }}
+                              </div>
+                          </div>
+                      }
+
+                      @if(pendingAction()?.type === 'delete_column') {
+                           <div class="bg-red-50 p-4 rounded-xl border border-red-100 text-red-800 text-sm">
+                              <p class="font-bold mb-1">⚠️ Atención</p>
+                              Esta acción eliminará la columna <b>{{ pendingAction()?.colKey }}</b> y todos sus datos asociados.
+                          </div>
+                      }
+                  </div>
+
+                  @if(!showSheetSelector()) {
+                      <div class="space-y-3">
+                          <button (click)="applyBatchAction('single')" class="w-full py-3 px-4 bg-white border-2 border-slate-200 text-slate-700 font-bold rounded-xl hover:bg-slate-50 hover:border-slate-300 transition-all flex justify-between items-center group">
+                              <span>Solo en esta hoja</span>
+                              <span class="text-slate-300 group-hover:text-slate-500">➜</span>
+                          </button>
+                          
+                          <button (click)="applyBatchAction('all')" class="w-full py-3 px-4 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 shadow-md hover:shadow-lg transition-all flex justify-between items-center">
+                              <span>En TODAS las hojas ({{ sheets().length }})</span>
+                              <span>➜</span>
+                          </button>
+                          
+                          <button (click)="applyBatchAction('specific')" class="w-full py-3 px-4 bg-white border border-transparent text-indigo-600 font-bold rounded-xl hover:bg-indigo-50 transition-all text-sm">
+                              Seleccionar hojas específicas...
+                          </button>
+                      </div>
+                  } @else {
+                      <div class="mb-4 max-h-48 overflow-y-auto border border-slate-200 rounded-xl p-2 bg-slate-50">
+                          @for(sheet of sheets(); track sheet.name) {
+                              <label class="flex items-center p-2 hover:bg-white rounded cursor-pointer">
+                                  <input type="checkbox" [checked]="selectedBatchSheets().has(sheet.name)" (change)="toggleBatchSheet(sheet.name)" class="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500">
+                                  <span class="ml-2 text-sm text-slate-700">{{ sheet.name }}</span>
+                              </label>
+                          }
+                      </div>
+                      <button (click)="confirmSpecificBatch()" class="w-full py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 shadow-md">
+                          Aplicar a {{ selectedBatchSheets().size }} hojas seleccionadas
+                      </button>
+                  }
+              </div>
+              <div class="bg-slate-50 p-4 border-t border-slate-100 flex justify-center">
+                  <button (click)="closeBatchModal()" class="text-slate-400 hover:text-slate-600 font-bold text-sm">Cancelar</button>
+              </div>
+          </div>
+      </div>
+  }
+
+  <!-- MODAL: ANALYSIS & FORMULAS -->
+  @if(showAnalysisModal()) {
+      <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+          <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden flex flex-col max-h-[90vh]">
+              <div class="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                  <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                      <span class="bg-purple-100 text-purple-600 p-1.5 rounded-lg">📊</span>
+                      Centro de Análisis
+                  </h3>
+                  <button (click)="closeAnalysisModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">&times;</button>
+              </div>
+              
+              <div class="p-4 border-b border-slate-100 flex gap-4">
+                  <button (click)="analysisActiveTab.set('stats')" [class.bg-purple-100]="analysisActiveTab() === 'stats'" [class.text-purple-700]="analysisActiveTab() === 'stats'" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-500 hover:bg-slate-50 transition-colors">Estadísticas Rápidas</button>
+                  <button (click)="analysisActiveTab.set('formula')" [class.bg-purple-100]="analysisActiveTab() === 'formula'" [class.text-purple-700]="analysisActiveTab() === 'formula'" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-500 hover:bg-slate-50 transition-colors">Crear Fórmula</button>
+              </div>
+
+              <div class="p-6 overflow-y-auto">
+                  @if(analysisActiveTab() === 'stats') {
+                      <div class="flex flex-col gap-4">
+                          <div>
+                              <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Seleccionar Columna</label>
+                              <select [value]="selectedAnalysisCol()" (change)="changeAnalysisCol($any($event.target).value)" class="w-full bg-white text-black border border-slate-300 rounded-lg p-2">
+                                  @for(h of currentSheet()?.headers; track h) {
+                                      <option [value]="h">{{h}}</option>
+                                  }
+                              </select>
+                          </div>
+                          
+                          @if(currentStats(); as stats) {
+                             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
+                                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                                     <div class="text-2xl font-bold text-slate-800">{{ stats.count }}</div>
+                                     <div class="text-[10px] text-slate-400 uppercase font-bold">Registros</div>
+                                 </div>
+                                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                                     <div class="text-2xl font-bold text-blue-600">{{ stats.unique }}</div>
+                                     <div class="text-[10px] text-slate-400 uppercase font-bold">Únicos</div>
+                                 </div>
+                                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                                     <div class="text-2xl font-bold text-red-500">{{ stats.empty }}</div>
+                                     <div class="text-[10px] text-slate-400 uppercase font-bold">Vacíos</div>
+                                 </div>
+                                 <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 text-center">
+                                     <div class="text-2xl font-bold text-green-600 uppercase">{{ stats.type }}</div>
+                                     <div class="text-[10px] text-slate-400 uppercase font-bold">Tipo</div>
+                                 </div>
+                             </div>
+
+                             @if(stats.type === 'number') {
+                                 <div class="mt-4 bg-indigo-50 p-5 rounded-xl border border-indigo-100">
+                                     <h4 class="font-bold text-indigo-800 mb-3 text-sm">Métricas Numéricas</h4>
+                                     <div class="space-y-2 text-sm">
+                                         <div class="flex justify-between border-b border-indigo-200 pb-1"><span>Suma Total:</span> <span class="font-mono font-bold">{{ stats.sum | number:'1.0-2' }}</span></div>
+                                         <div class="flex justify-between border-b border-indigo-200 pb-1"><span>Promedio:</span> <span class="font-mono font-bold">{{ stats.avg | number:'1.0-2' }}</span></div>
+                                         <div class="flex justify-between border-b border-indigo-200 pb-1"><span>Mínimo:</span> <span class="font-mono font-bold">{{ stats.min }}</span></div>
+                                         <div class="flex justify-between"><span>Máximo:</span> <span class="font-mono font-bold">{{ stats.max }}</span></div>
+                                     </div>
+                                 </div>
+                             }
+                          }
+                      </div>
+                  } 
+                  
+                  @if(analysisActiveTab() === 'formula') {
+                      <div class="space-y-4">
+                          <div class="p-4 bg-yellow-50 text-yellow-800 text-sm rounded-lg border border-yellow-100 mb-4">
+                              Crea una nueva columna calculada basada en operaciones matemáticas simples.
+                          </div>
+
+                          <div class="flex items-end gap-2">
+                              <div class="flex-1">
+                                  <label class="text-[10px] font-bold text-slate-400 uppercase">Columna A</label>
+                                  <select [(ngModel)]="formulaColA" class="w-full bg-white text-black border border-slate-300 rounded p-2 text-sm">
+                                      @for(h of currentSheet()?.headers; track h) { <option [value]="h">{{h}}</option> }
+                                  </select>
+                              </div>
+                              <div class="w-16">
+                                  <label class="text-[10px] font-bold text-slate-400 uppercase">Op</label>
+                                  <select [(ngModel)]="formulaOp" class="w-full bg-white text-black border border-slate-300 rounded p-2 text-sm font-bold text-center">
+                                      <option value="+">+</option>
+                                      <option value="-">-</option>
+                                      <option value="*">×</option>
+                                      <option value="/">÷</option>
+                                  </select>
+                              </div>
+                              <div class="flex-1 relative">
+                                  <div class="flex justify-between mb-1">
+                                      <label class="text-[10px] font-bold text-slate-400 uppercase">Columna B / Valor</label>
+                                      <label class="text-[10px] flex items-center gap-1 cursor-pointer select-none">
+                                          <input type="checkbox" [(ngModel)]="formulaUseConstant" class="rounded text-purple-600 focus:ring-purple-500"> Usar número fijo
+                                      </label>
+                                  </div>
+                                  
+                                  @if(formulaUseConstant()) {
+                                      <input type="number" [(ngModel)]="formulaConstant" placeholder="Ej: 0.19" class="w-full bg-white text-black border border-slate-300 rounded p-2 text-sm">
+                                  } @else {
+                                      <select [(ngModel)]="formulaColB" class="w-full bg-white text-black border border-slate-300 rounded p-2 text-sm">
+                                          @for(h of currentSheet()?.headers; track h) { <option [value]="h">{{h}}</option> }
+                                      </select>
+                                  }
+                              </div>
+                          </div>
+                          
+                          <div class="pt-4 border-t border-slate-100">
+                              <label class="text-xs font-bold text-slate-500 mb-1 block">Nombre de la Nueva Columna</label>
+                              <input type="text" [(ngModel)]="formulaResultName" placeholder="Ej: Total_Calculado" class="w-full bg-white text-indigo-900 border-2 border-indigo-100 rounded-lg p-3 focus:border-indigo-500 outline-none font-bold">
+                          </div>
+
+                          <button (click)="applyMathFormula()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-xl shadow-lg mt-2">
+                              Calcular y Crear Columna
+                          </button>
+                      </div>
+                  }
+              </div>
+          </div>
+      </div>
+  }
+
+  <!-- MODAL: POWER BI -->
+  @if(showPowerBIModal()) {
+      <div class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+          <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden">
+              <div class="bg-yellow-500 p-6 text-white">
+                  <h3 class="text-2xl font-bold flex items-center gap-2">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                      Power BI Integration
+                  </h3>
+                  <p class="text-yellow-100 text-sm mt-1">Lleva tus datos limpios a tu herramienta de BI favorita.</p>
+              </div>
+              
+              <div class="p-8 space-y-6">
+                  
+                  <div class="flex gap-4 items-start">
+                      <div class="bg-slate-100 p-3 rounded-full text-slate-500 font-bold text-xl">1</div>
+                      <div>
+                          <h4 class="font-bold text-slate-800 text-lg">Opción A: Archivo JSON (Recomendado)</h4>
+                          <p class="text-slate-500 text-sm mb-3">Descarga un archivo estructurado que Power BI lee automáticamente conservando tipos de datos.</p>
+                          <button (click)="downloadJSONForPowerBI()" class="px-4 py-2 bg-slate-800 text-white rounded-lg text-sm font-bold hover:bg-black transition-colors">
+                              Descargar .json
+                          </button>
+                      </div>
+                  </div>
+
+                  <div class="h-px bg-slate-100"></div>
+
+                  <div class="flex gap-4 items-start">
+                      <div class="bg-slate-100 p-3 rounded-full text-slate-500 font-bold text-xl">2</div>
+                      <div>
+                          <h4 class="font-bold text-slate-800 text-lg">Opción B: Copiar y Pegar</h4>
+                          <p class="text-slate-500 text-sm mb-3">Copia los datos de la hoja actual al portapapeles. En Power BI usa "Especificar Datos" (Enter Data).</p>
+                          <button (click)="copyToClipboardForPowerBI()" class="px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg text-sm font-bold hover:bg-slate-50 transition-colors">
+                              Copiar al Portapapeles
+                          </button>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="bg-slate-50 p-4 border-t border-slate-100 text-center">
+                  <button (click)="closePowerBIModal()" class="text-slate-400 hover:text-slate-600 font-bold text-sm">Cerrar</button>
+              </div>
+          </div>
+      </div>
+  }
+
+</div>
